@@ -22,7 +22,9 @@ BASE16_SHELL="$HOME/.base16-shell/"
 # Set name of the theme to load. Optionally, if you set this to "random"
 # it'll load a random theme each time that oh-my-zsh is loaded.
 # See https://github.com/robbyrussell/oh-my-zsh/wiki/Themes
-ZSH_THEME="mobley"
+# Don't need this while pure prompt is enabled (see below)
+ZSH_THEME=""
+# ZSH_THEME="mobley"
 
 # Uncomment the following line to use case-sensitive completion.
 # CASE_SENSITIVE="true"
@@ -105,11 +107,15 @@ fi
 
 # Initialize pure prompt
 # https://github.com/sindresorhus/pure
-#autoload -U promptinit; promptinit
-#prompt pure
+autoload -U promptinit; promptinit
+prompt pure
+# Override default success prompt of magenta
+zstyle :prompt:pure:prompt:success color cyan
 
 # enable caching for oh-my-zsh/git-prompt plugin
 export ZSH_THEME_GIT_PROMPT_CACHE=1
+# use cwd as window title by default
+export ZSH_THEME_TERM_TITLE_IDLE="%~"
 
 # ssh
 export SSH_KEY_PATH="~/.ssh/rsa_id"
