@@ -170,6 +170,9 @@ typeset -U path
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*' 'l:|=* r:|=*'
 
 # Bat config
+# Use ansi theme to make syntax highlighting match terminal color config
+# export BAT_THEME=ansi
+# Use custom theme to get more than the 256 colors available via ansi
 export BAT_THEME=base16
 
 # Tell ripgrep about our config file if present (should be linked to ~ from ~/dotfiles/ripgrep)
