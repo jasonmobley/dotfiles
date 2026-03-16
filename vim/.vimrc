@@ -197,7 +197,8 @@ nnoremap <silent> <Leader>a :ArgWrap<CR>
 nnoremap <Leader>sw :call StripTrailingWhiteSpace()<CR>
 
 " <Leader>w for window commands is faster than <C-w>
-nnoremap <Leader>w <C-w>
+" Disabling this to use CamelCaseMotion plugin which uses <leader> as prefix
+" nnoremap <Leader>w <C-w>
 
 nnoremap <Leader>bn :bnext<CR>
 nnoremap <Leader>bp :bprev<CR>
@@ -235,6 +236,10 @@ nnoremap <Leader>cd :cd %:p:h<CR>:pwd<CR>
 
 " Change EasyMotion leader key to just one <Leader> instead of two
 " let g:EasyMotion_leader_key = '<Leader>'
+
+" Tell CamelCaseMotion plugin to use <Leader> as default prefix for motions
+" https://github.com/bkad/CamelCaseMotion
+let g:camelcasemotion_key = '<leader>'
 
 " Tell SuperTab how to do its magic
 let g:SuperTabDefaultCompletionType = "context"
