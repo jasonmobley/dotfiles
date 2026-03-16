@@ -90,6 +90,10 @@ if [[ -f $HOME/.cargo/env ]] {
 
 # Add dotfiles/.zfunctions to $fpath for custom functions
 fpath=( "$HOME/dotfiles/.zfunctions" $fpath )
+# Add homebrew paths zsh/share to fpath if installed
+if (( $+commands[brew] )) {
+  fpath+=("$(brew --prefix)/share/zsh/site-functions")
+}
 
 # User configuration
 
