@@ -4,6 +4,12 @@ set termguicolors
 " Status Line stuff
 set laststatus=2
 
+" Source ~/.vimrc.base if it exists (config that should be compatible with
+" non-vim editors like Webstorm, IntelliJ, VSCode, etc.
+if filereadable(expand('~/.vimrc.base'))
+  source ~/.vimrc.base
+endif
+
 " lightline configuration
 " https://github.com/itchyny/lightline.vim
 if !exists('g:lightline')
@@ -13,22 +19,10 @@ let g:lightline.colorscheme = 'wombat'
 let g:lightline.active = { 'left': [ ['mode', 'paste'], ['gitbranch', 'readonly', 'filename', 'modified'] ] }
 let g:lightline.component_function = { 'gitbranch': 'FugitiveHead' }
 
-" Make <Leader> be comma instead of backslash
-let mapleader=","
-
-" Tell vim to use UTF-8 internally instead of ridiculous Latin-1
-set encoding=utf-8
-
 " Use DirectWrite on Windows for font rendering instead of GDI
 if has("gui_running")
   set renderoptions=type:directx
 end
-
-" Use spaces for tabs, and make them 2 spaces wide
-set tabstop=2
-set softtabstop=2
-set shiftwidth=2
-set expandtab
 
 " Highlight tab characters, trailing whitespace, and lines that are longer than the window
 set list listchars=tab:»·,trail:·,precedes:<,extends:>
@@ -41,12 +35,6 @@ endif
 " Draw a line at columns 100 and 120 to remind me not to write lines that are too long
 set colorcolumn=100,120
 
-" Don't wrap long lines
-set nowrap
-
-" Show the ruler
-set ruler
-
 " Don't create backup/swap files
 set nobackup
 set noswapfile
@@ -56,16 +44,6 @@ set updatetime=500
 
 set wildignore+=*\\.git\\*,*\\.hg\\*,*\\.svn\\*,*\\gen\\*
 
-" One of the most important options to activate. Allows you to switch from an
-" unsaved buffer without saving it first. Also allows you to keep an undo
-" history for multiple files. Vim will complain if you try to quit without
-" saving, and swap files will keep you safe if your computer crashes.
-set hidden
-
-" Make splits open below or to the right rather than above or to the left
-set splitbelow
-set splitright
-
 set background=dark
 colorscheme base16-eighties
 
@@ -74,38 +52,6 @@ if has("win32")
 else
   let g:vimfiles = '~/.vim/'
 endif
-
-" Use case insensitive search, except when using capital letters
-set ignorecase
-set smartcase
-
-" Searching stuff
-" Use perl-style regex's by default
-"nnoremap / /\v
-"vnoremap / /\v
-" Highlight matches
-set showmatch
-set hlsearch
-" Clear highlighting
-nnoremap <Leader><space> :noh<CR>
-
-" Allow backspacing over autoindent, line breaks and start of insert action
-set backspace=indent,eol,start
-
-" When opening a new line and no filetype-specific indenting is enabled, keep
-" the same indent as the line you're currently on. Useful for READMEs, etc.
-set autoindent
-set smartindent
-
-" Instead of failing a command because of unsaved changes, instead raise a
-" dialogue asking if you wish to save changed files.
-set confirm
-
-" Display line numbers on the left
-set number
-
-" Highlight the line that the cursor is on
-set cursorline
 
 if has("gui_running")
   " Set blink rate slower than the default to be less annoying
@@ -126,9 +72,6 @@ let g:indent_guides_enable_on_vim_startup = 0
 let g:indent_guides_exclude_filetypes = ['help', 'nerdtree']
 let g:indent_guides_start_level = 2
 "let g:indent_guides_guide_size = 1
-
-" Enable syntax highlighting
-syntax on
 
 " Make vim recognize *.dmake files as make for syntax highlighting
 augroup dmake
@@ -183,7 +126,7 @@ augroup END
 " Remove trailing whitespace from each line of the given filetypes as they are written
 augroup strip_whitespace
   autocmd!
-  autocmd BufWritePre  *.{c,cpp,css,js,less}  call StripTrailingWhiteSpace()
+  autocmd BufWritePre  *.{c,cpp,css,js,less,ts,tsx,vue}  call StripTrailingWhiteSpace()
 augroup END
 
 function! StripTrailingWhiteSpace()
@@ -195,21 +138,6 @@ endfunction
 nnoremap <silent> <Leader>a :ArgWrap<CR>
 
 nnoremap <Leader>sw :call StripTrailingWhiteSpace()<CR>
-
-" <Leader>w for window commands is faster than <C-w>
-" Disabling this to use CamelCaseMotion plugin which uses <leader> as prefix
-" nnoremap <Leader>w <C-w>
-
-nnoremap <Leader>bn :bnext<CR>
-nnoremap <Leader>bp :bprev<CR>
-nnoremap <Leader>bf :bfirst<CR>
-nnoremap <Leader>bl :blast<CR>
-
-" Move between windows without doing <C-w> first
-nnoremap <C-h> <C-w>h
-nnoremap <C-j> <C-w>j
-nnoremap <C-k> <C-w>k
-nnoremap <C-l> <C-w>l
 
 " Use <Tab> to move to matching brace
 noremap <Tab> %

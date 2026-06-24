@@ -1,0 +1,92 @@
+" Base vimrc for just the most basic of settings and remaps that I most use.
+" This should be kept simple so that it can be sourced by other editors with
+" vim support like IDEA or VSCode that might choke on plugin configs.
+
+" Tell vim to use UTF-8 internally instead of ridiculous Latin-1
+set encoding=utf-8
+
+" Don't wrap long lines
+set nowrap
+
+" Show the ruler
+set ruler
+
+" One of the most important options to activate. Allows you to switch from an
+" unsaved buffer without saving it first. Also allows you to keep an undo
+" history for multiple files. Vim will complain if you try to quit without
+" saving, and swap files will keep you safe if your computer crashes.
+set hidden
+
+" Make splits open below or to the right rather than above or to the left
+set splitbelow
+set splitright
+
+" Use spaces for tabs, and make them 2 spaces wide
+set tabstop=2
+set softtabstop=2
+set shiftwidth=2
+set expandtab
+
+" Make <Leader> be comma instead of backslash
+let mapleader=","
+
+
+" Use case insensitive search, except when using capital letters
+set ignorecase
+set smartcase
+
+" Searching stuff
+" Use perl-style regex's by default
+"nnoremap / /\v
+"vnoremap / /\v
+" Highlight matches
+set showmatch
+set hlsearch
+" Clear highlighting
+nnoremap <Leader><space> :noh<CR>
+
+" Allow backspacing over autoindent, line breaks and start of insert action
+set backspace=indent,eol,start
+
+" When opening a new line and no filetype-specific indenting is enabled, keep
+" the same indent as the line you're currently on. Useful for READMEs, etc.
+set autoindent
+set smartindent
+
+" Instead of failing a command because of unsaved changes, instead raise a
+" dialogue asking if you wish to save changed files.
+set confirm
+
+" Display line numbers on the left
+set number
+
+" Highlight the line that the cursor is on
+set cursorline
+
+" Enable syntax highlighting
+syntax on
+
+" <Leader>w for window commands is faster than <C-w>
+" Disabling this to use CamelCaseMotion plugin which uses <leader> as prefix
+" nnoremap <Leader>w <C-w>
+
+nnoremap <Leader>bn :bnext<CR>
+nnoremap <Leader>bp :bprev<CR>
+nnoremap <Leader>bf :bfirst<CR>
+nnoremap <Leader>bl :blast<CR>
+
+" Move between windows without doing <C-w> first
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+
+" Use <Tab> to move to matching brace
+noremap <Tab> %
+
+" Yank from cursor to end of line to be consistent with C and D
+nnoremap Y y$
+
+" Easier movements to beginning or end of line (never use default H and L anyway)
+noremap H ^
+noremap L $
