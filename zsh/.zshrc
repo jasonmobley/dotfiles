@@ -164,6 +164,12 @@ if (( $+commands[mise] )) {
   eval "$(mise activate zsh)"
 }
 
+# Initialize worktrunk shell integration if installed
+# https://worktrunk.dev/
+if (( $+commands[wt] )) {
+  eval "$(wt config shell init zsh)"
+}
+
 # Source machine-specific .zshrc
 if [[ -e $HOME/.zshrc.local ]] {
   source $HOME/.zshrc.local
