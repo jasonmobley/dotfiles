@@ -3,7 +3,8 @@
 MISE_NODE_COREPACK = 1
 
 [tools]
-node = "20"
+bun = "latest"
+node = "24"
 python = "3.14"
 
 [settings]
