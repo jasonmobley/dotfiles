@@ -1,3 +1,9 @@
+# Aliases to lock/unlock my ~/.zshrc by setting the user immutable flag.
+# This is to stop random things from making edits to this file without my knowledge/permission.
+# Requires sudo
+alias lockzsh="sudo chflags uchg $(readlink -f ~/.zshrc) && echo '🔒 .zshrc locked'"
+alias unlockzsh="sudo chflags nouchg $(readlink -f ~/.zshrc) && echo '🔓 .zshrc unlocked'"
+
 # Enable ghostty shell integration
 # https://ghostty.org/docs/features/shell-integration
 if [[ -n $GHOSTTY_RESOURCES_DIR ]]; then
