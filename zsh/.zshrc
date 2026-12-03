@@ -154,8 +154,8 @@ if (( $+commands[eza] )) {
   export EZA_COLORS="uu=33:da=35"
   # format times like file modified time as ISO instead of dynamic which is too variable
   # list [a]ll files in a [l]ong listing with column [h]eaders and include git status info if any
+  alias l='eza -hl --git --group-directories-first --no-user'
   alias la='eza -ahl --git --group-directories-first'
-  alias ll='eza -hl --git --group-directories-first --no-user'
 }
 
 # Activate mise (version manager for NodeJS, Java, Python, etc)
@@ -185,7 +185,8 @@ zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*' 'l:
 # Use ansi theme to make syntax highlighting match terminal color config
 # export BAT_THEME=ansi
 # Use custom theme to get more than the 256 colors available via ansi
-export BAT_THEME=base16
+#export BAT_THEME=base16
+export BAT_THEME="Coldark-Dark"
 
 # Tell ripgrep about our config file if present (should be linked to ~ from ~/dotfiles/ripgrep)
 if [[ -e $HOME/.ripgreprc ]] {

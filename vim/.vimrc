@@ -104,7 +104,7 @@ if has("gui_running")
     set guifont=Consolas_for_Powerline_FixedD:h12:cANSI
   else
     set lines=42 columns=150
-    set guifont=Iosevka:h16
+    set guifont=Iosevka-Fixed:h16
     " set guifont=InconsolataNFM-Regular:h18
     " set guifont=-monospace-:h16
   endif
