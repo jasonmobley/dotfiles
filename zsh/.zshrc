@@ -258,9 +258,13 @@ alias tcp='lsof -P -i TCP -s TCP:LISTEN'
 # Prefer neovim as vim when present
 (( $+commands[nvim] )) && alias vim=nvim
 
-# Make nlx prefer a locally installed binary (like npx) instead of downloading
-# a temp copy under yarn/pnpm. See https://github.com/made-in-common/ni/issues/340
-(( $+commands[nlx] )) && alias nlx='nlx --local'
+if (( $+commands[nlx] )) {
+  # Make nlx prefer a locally installed binary (like npx) instead of downloading
+  # a temp copy under yarn/pnpm. See https://github.com/made-in-common/ni/issues/340
+  alias nlx='nlx --local'
+  # And make ndx download the package to a temp spot (default nlx behavior)
+  alias ndx='command nlx'
+}
 
 # Source the zsh-syntax-highlighting script if present
 # NOTE: this is meant to be the last thing in .zshrc!
