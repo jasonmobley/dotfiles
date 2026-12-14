@@ -1,11 +1,20 @@
-[env]
-# tell mise to do "corepack enable" after installing any Node version that supports corepack
-MISE_NODE_COREPACK = 1
-
 [tools]
 bun = "latest"
-node = "24"
+java = "21"
+node = "24.22.1"
+#"npm:corepack" = "latest"
+"npm:ember-cli" = "latest"
+"npm:grunt-cli" = "latest"
+"npm:yalc" = "1.0.0-pre.53"
+"npm:@genesys/genesys-cloud-proxy-cli" = "latest"
 python = "3.14"
 
 [settings]
-idiomatic_version_file_enable_tools = ["node", "java", "python"]
+idiomatic_version_file_enable_tools = ["java", "node", "python", "yarn"]
+
+[settings.node]
+corepack = false
+
+[settings.shims]
+# try running pnpm bins from the homebrew binary only since it manages versions itself
+exclude = ["pnpm", "pnpx"]
